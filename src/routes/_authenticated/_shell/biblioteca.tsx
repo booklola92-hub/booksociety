@@ -796,9 +796,6 @@ function MyLibrary() {
             <p className="text-sm text-muted-foreground">Cada livro, um pedacinho da sua história.</p>
           </div>
           <div className="flex flex-wrap gap-2">
-            <Button variant="outline" onClick={() => document.getElementById("importar-exportar")?.scrollIntoView({ behavior: "smooth" })}>
-              <ArrowDownUp className="h-4 w-4" /> Importar e exportar
-            </Button>
             <Button onClick={() => setPicking(true)}><Plus className="h-4 w-4" /> Adicionar livro</Button>
           </div>
         </div>
@@ -899,7 +896,6 @@ function BibliotecaPage() {
     <div className="space-y-7">
       <LibraryHero />
       <MyLibrary />
-      <div id="importar-exportar" className="scroll-mt-24"><GoodreadsTransfer /></div>
     </div>
   );
 }
