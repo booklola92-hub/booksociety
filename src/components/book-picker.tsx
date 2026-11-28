@@ -313,8 +313,6 @@ function NewBookForm({
           <Input id="nb-genre" maxLength={80} value={genre} onChange={(e) => setGenre(e.target.value)} placeholder="Ex.: Romance, fantasia" />
         </div>
         <div className="space-y-1.5">
-        </div>
-        <div className="space-y-1.5">
           <Label htmlFor="nb-status">Estante</Label>
           <select id="nb-status" value={status} onChange={(e) => setStatus(e.target.value as typeof status)} className="h-10 w-full rounded-md border border-input bg-background px-3 text-sm">
             <option value="want">Quero ler</option><option value="reading">Lendo</option><option value="read">Lido</option>
