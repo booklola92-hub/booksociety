@@ -16,12 +16,12 @@ import { supabase } from "@/integrations/supabase/client";
 
 type AchievementBadge = { title: string; description: string; key?: string; Icon: LucideIcon };
 const achievementCatalog: AchievementBadge[] = [
-  { title: "Primeiro Desafio", description: "Complete seu primeiro desafio!", key: "books_read_1", Icon: BookOpen },
-  { title: "Leitor Constante", description: "Complete 5 desafios.", key: "books_read_5", Icon: Hourglass },
-  { title: "Leitor Lendário", description: "Complete 10 desafios.", key: "books_read_10", Icon: Crown },
-  { title: "Mestre da Fantasia", description: "Leia 20 livros de fantasia.", key: "books_read_25", Icon: Castle },
-  { title: "Maratonista Literário", description: "Leia 50 livros no ano.", key: "books_read_50", Icon: Star },
-  { title: "Clube dos Clássicos", description: "Leia 10 clássicos da literatura.", key: "books_read_100", Icon: Landmark },
+  { title: "Primeiro capítulo", description: "Você concluiu seu primeiro livro!", key: "books_read_1", Icon: BookOpen },
+  { title: "Leitor dedicado", description: "Você já concluiu 5 livros. Continue assim!", key: "books_read_5", Icon: Hourglass },
+  { title: "Dez histórias", description: "Dez livros concluídos e muitas histórias vividas.", key: "books_read_10", Icon: Crown },
+  { title: "Explorador literário", description: "Você chegou a 25 livros concluídos.", key: "books_read_25", Icon: Castle },
+  { title: "Apaixonado por leitura", description: "Você concluiu 50 livros!", key: "books_read_50", Icon: Star },
+  { title: "Lenda literária", description: "Uma marca incrível: 100 livros concluídos!", key: "books_read_100", Icon: Landmark },
   { title: "Amante de Romance", description: "Leia 15 romances.", Icon: Heart },
   { title: "Coração das Sombras", description: "Conclua 20 livros de Romance Dark.", Icon: MoonStar },
   { title: "Explorador de Mundos", description: "Leia 20 livros de aventura.", Icon: Compass },
@@ -71,7 +71,7 @@ function DesafiosPage() {
     },
   });
 
-  const { data: earnedAchievements = [], isLoading: achievementsLoading } = useQuery({
+  const { data: earnedAchievements = [] } = useQuery({
     queryKey: ["my-profile-achievements", userData?.id],
     enabled: Boolean(userData?.id),
     queryFn: async () => {
