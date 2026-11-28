@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { Award, BookOpen, Crown, Flame, Heart, Medal, Star, Trophy, Users } from "lucide-react";
+import { BookOpen, Castle, Flower2, Hourglass, Landmark, Crown, Medal, Trophy, Users } from "lucide-react";
 
 import { UserAvatar } from "@/components/user-avatar";
 import { Button } from "@/components/ui/button";
@@ -10,7 +10,14 @@ import { useMe, useSuggestedReaders } from "@/lib/social";
 type Achievement = { id: string; title: string; description: string; achievement_key: string };
 type Challenge = { id: string; title: string; description: string; goal_books: number; end_date: string };
 
-const badgeIcons = [BookOpen, Star, Crown, Award, Heart, Medal];
+const homeBadges = [
+  { key: "books_read_1", title: "Primeiro Desafio", Icon: BookOpen },
+  { key: "books_read_5", title: "Leitor Constante", Icon: Hourglass },
+  { key: "books_read_10", title: "Leitor Lendário", Icon: Crown },
+  { key: "books_read_25", title: "Mestre da Fantasia", Icon: Castle },
+  { key: "books_read_50", title: "Clube dos Clássicos", Icon: Landmark },
+  { key: "books_read_100", title: "Rosa Negra", Icon: Flower2 },
+];
 
 export function RightRail() {
   const { data: me } = useMe();
@@ -59,14 +66,16 @@ export function RightRail() {
             <Link to="/desafios" className="whitespace-nowrap text-xs font-medium text-[#c94e6a]">Ver todas →</Link>
           </div>
           <div className="grid grid-cols-3 gap-x-2 gap-y-4">
-            {(achievements.data ?? []).slice(0,6).map((badge, index) => {
-              const Icon = badgeIcons[index % badgeIcons.length];
-              return <div key={badge.id} className="flex min-w-0 flex-col items-center text-center">
-                <div className="flex h-14 w-14 items-center justify-center rounded-full border-2 border-[#e7a0a6] bg-gradient-to-br from-[#ffe2e2] to-[#f6a9b1] text-[#9c293b] shadow-inner"><Icon className="h-7 w-7"/></div>
-                <span className="mt-1.5 line-clamp-2 text-[11px] leading-tight text-[#49231f]">{badge.title}</span>
+            {homeBadges.map(({ key, title, Icon }) => {
+              const unlocked = (achievements.data ?? []).some((item) => item.achievement_key === key);
+              return <div key={key} className="flex min-w-0 flex-col items-center text-center" title={unlocked ? "Conquista desbloqueada" : "Conquista ainda não desbloqueada"}>
+                <div className={`relative flex h-14 w-14 items-center justify-center rounded-full border-2 shadow-inner ${unlocked ? "border-[#d99b53] bg-gradient-to-br from-[#fff0c9] via-[#f7c77d] to-[#c77b36] text-[#743c22]" : "border-[#e7a0a6] bg-gradient-to-br from-[#ffe2e2] to-[#f6a9b1] text-[#9c293b]"}`}>
+                  <span className="absolute -inset-1 rounded-full border border-current/25" />
+                  <Icon className="h-7 w-7"/>
+                </div>
+                <span className="mt-1.5 line-clamp-2 text-[11px] leading-tight text-[#49231f]">{title}</span>
               </div>;
             })}
-            {(!achievements.data || achievements.data.length === 0) && <p className="col-span-3 py-3 text-center text-xs leading-relaxed text-[#956e66]">Suas medalhas de leitura aparecerão aqui conforme você desbloquear conquistas.</p>}
           </div>
         </section>
 
