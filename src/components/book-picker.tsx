@@ -11,7 +11,6 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { supabase } from "@/integrations/supabase/client";
-import { uploadMedia } from "@/lib/media";
 import { getMyId, useInvalidate, type Book } from "@/lib/social";
 
 async function findBookCover(title: string, author: string): Promise<string | null> {
@@ -245,7 +244,6 @@ function NewBookForm({
 }) {
   const [title, setTitle] = useState(initialTitle);
   const [author, setAuthor] = useState("");
-  const [pages, setPages] = useState("0");
   const [genre, setGenre] = useState("");
   const [status, setStatus] = useState<"want" | "reading" | "read">("want");
   const [rating, setRating] = useState("0");
@@ -253,7 +251,6 @@ function NewBookForm({
   const [finishedAt, setFinishedAt] = useState("");
   const [synopsis, setSynopsis] = useState("");
   const [review, setReview] = useState("");
-  const [cover, setCover] = useState<File | null>(null);
   const [busy, setBusy] = useState(false);
   const invalidate = useInvalidate();
 
@@ -266,15 +263,12 @@ function NewBookForm({
         setBusy(true);
         try {
           const me = await getMyId();
-          const coverPath = cover
-            ? await uploadMedia(me, cover, "covers")
-            : await findBookCover(title, author);
+          const coverPath = await findBookCover(title, author);
           const { data, error } = await supabase
             .from("books")
             .insert({
               title: title.trim(),
               author: author.trim(),
-              pages: pages && Number(pages) > 0 ? Number(pages) : null,
               genre: genre.trim(),
               description: synopsis.trim(),
               cover_url: coverPath,
@@ -319,8 +313,6 @@ function NewBookForm({
           <Input id="nb-genre" maxLength={80} value={genre} onChange={(e) => setGenre(e.target.value)} placeholder="Ex.: Romance, fantasia" />
         </div>
         <div className="space-y-1.5">
-          <Label htmlFor="nb-pages">Páginas</Label>
-          <Input id="nb-pages" type="number" min={0} value={pages} onChange={(e) => setPages(e.target.value)} />
         </div>
         <div className="space-y-1.5">
           <Label htmlFor="nb-status">Estante</Label>
@@ -342,10 +334,6 @@ function NewBookForm({
           <Label htmlFor="nb-finish">Data de conclusão</Label>
           <Input id="nb-finish" type="date" value={finishedAt} onChange={(e) => setFinishedAt(e.target.value)} />
         </div>
-      </div>
-      <div className="space-y-1.5">
-        <Label htmlFor="nb-cover">Capa</Label>
-        <Input id="nb-cover" type="file" accept="image/*" onChange={(e) => setCover(e.target.files?.[0] ?? null)} />
       </div>
       <div className="space-y-1.5">
         <Label htmlFor="nb-synopsis">Sinopse</Label>
