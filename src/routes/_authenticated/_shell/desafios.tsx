@@ -44,7 +44,7 @@ type ReadingChallenge = {
 };
 
 export const Route = createFileRoute("/_authenticated/_shell/desafios")({
-  head: () => ({ meta: [{ title: "Desafios — The Secret Bookshelf" }] }),
+  head: () => ({ meta: [{ title: "Minhas Conquistas e Desafios — Book Society" }] }),
   component: DesafiosPage,
 });
 
@@ -121,7 +121,7 @@ function DesafiosPage() {
             <div className="grid h-16 w-16 shrink-0 place-items-center rounded-full border-2 border-[#d9a45e] bg-gradient-to-br from-amber-100 to-amber-400 text-[#8b4b24] shadow-md"><Trophy className="h-9 w-9"/></div>
             <div><h2 className="font-display text-3xl font-semibold text-[#8f1746] sm:text-4xl">Minhas Conquistas</h2><p className="mt-1 text-sm text-[#713c43]">Uma coleção de medalhas por sua dedicação à leitura. ♡</p></div>
           </div>
-          <div className="rounded-full border border-[#e8b9b6] bg-white/70 px-5 py-2 text-center text-[#8f1746]"><span className="block font-display text-3xl font-bold">{earnedAchievements.length}</span><span className="text-xs font-semibold">Conquistas</span></div>
+          <div className="rounded-full border border-[#e8b9b6] bg-white/70 px-5 py-2 text-center text-[#8f1746]"><span className="block font-display text-3xl font-bold">{achievementCatalog.length}</span><span className="text-xs font-semibold">Conquistas</span></div>
         </div>
         <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-5">
           {achievementCatalog.map((badge) => {
