@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { BookOpen, Castle, Flower2, Hourglass, Landmark, Crown, Medal, Trophy, Users } from "lucide-react";
+import { BookOpen, Compass, Flower2, Hourglass, Heart, Medal, Crown, Trophy, Users } from "lucide-react";
 
 import { UserAvatar } from "@/components/user-avatar";
 import { Button } from "@/components/ui/button";
@@ -11,12 +11,12 @@ type Achievement = { id: string; title: string; description: string; achievement
 type Challenge = { id: string; title: string; description: string; goal_books: number; end_date: string };
 
 const homeBadges = [
-  { key: "books_read_1", title: "Primeiro Desafio", Icon: BookOpen },
-  { key: "books_read_5", title: "Leitor Constante", Icon: Hourglass },
-  { key: "books_read_10", title: "Leitor Lendário", Icon: Crown },
-  { key: "books_read_25", title: "Mestre da Fantasia", Icon: Castle },
-  { key: "books_read_50", title: "Clube dos Clássicos", Icon: Landmark },
-  { key: "books_read_100", title: "Rosa Negra", Icon: Flower2 },
+  { key: "books_read_1", title: "Primeiro capítulo", Icon: BookOpen },
+  { key: "books_read_5", title: "Leitor dedicado", Icon: Hourglass },
+  { key: "books_read_10", title: "Dez histórias", Icon: Crown },
+  { key: "books_read_25", title: "Explorador literário", Icon: Compass },
+  { key: "books_read_50", title: "Apaixonado por leitura", Icon: Heart },
+  { key: "books_read_100", title: "Lenda literária", Icon: Medal },
 ];
 
 export function RightRail() {
