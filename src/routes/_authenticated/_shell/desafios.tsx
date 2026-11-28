@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { BookOpen, CalendarDays, Plus, Sparkles, Target, Trash2, Trophy } from "lucide-react";
+import { BookOpen, CalendarDays, Plus, Sparkles, Target, Trash2, Trophy, Hourglass, Crown, Castle, Star, Landmark, Heart, Compass, LockKeyhole, Flower2, MoonStar, Gem, WandSparkles, Flame, type LucideIcon } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 
@@ -13,6 +13,25 @@ import { Label } from "@/components/ui/label";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Textarea } from "@/components/ui/textarea";
 import { supabase } from "@/integrations/supabase/client";
+
+type AchievementBadge = { title: string; description: string; key?: string; Icon: LucideIcon };
+const achievementCatalog: AchievementBadge[] = [
+  { title: "Primeiro Desafio", description: "Complete seu primeiro desafio!", key: "books_read_1", Icon: BookOpen },
+  { title: "Leitor Constante", description: "Complete 5 desafios.", key: "books_read_5", Icon: Hourglass },
+  { title: "Leitor Lendário", description: "Complete 10 desafios.", key: "books_read_10", Icon: Crown },
+  { title: "Mestre da Fantasia", description: "Leia 20 livros de fantasia.", key: "books_read_25", Icon: Castle },
+  { title: "Maratonista Literário", description: "Leia 50 livros no ano.", key: "books_read_50", Icon: Star },
+  { title: "Clube dos Clássicos", description: "Leia 10 clássicos da literatura.", key: "books_read_100", Icon: Landmark },
+  { title: "Amante de Romance", description: "Leia 15 romances.", Icon: Heart },
+  { title: "Coração das Sombras", description: "Conclua 20 livros de Romance Dark.", Icon: MoonStar },
+  { title: "Explorador de Mundos", description: "Leia 20 livros de aventura.", Icon: Compass },
+  { title: "Desafio Literário", description: "Complete 3 desafios em um mês.", Icon: LockKeyhole },
+  { title: "Rosa Negra", description: "Conclua 1 livro de Romance Dark.", Icon: Flower2 },
+  { title: "Rainha do Dark", description: "Conclua 50 livros de Romance Dark.", Icon: Crown },
+  { title: "Amor Sobrenatural", description: "Conclua 50 livros de Romance Sobrenatural.", Icon: Gem },
+  { title: "Caçadora de Vampiros", description: "Conclua 50 livros de Romance Sobrenatural.", Icon: Flame },
+  { title: "Bruxa do Amor", description: "Conclua 50 livros de Romance Sobrenatural.", Icon: WandSparkles },
+];
 
 type ReadingChallenge = {
   id: string;
@@ -96,30 +115,29 @@ function DesafiosPage() {
         </Button>
       </section>
 
-      <section className="rounded-2xl border border-border bg-card p-5 shadow-soft sm:p-6">
-        <h2 className="font-display flex items-center gap-3 text-2xl text-primary">
-          <Trophy className="h-6 w-6" /> Conquistas de leitura
-        </h2>
-        <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-5">
-          {achievementsLoading ? (
-            <p className="col-span-full py-5 text-center text-sm text-muted-foreground">Carregando suas medalhas...</p>
-          ) : earnedAchievements.length ? earnedAchievements.map((achievement, index) => (
-            <div key={achievement.id} className="flex flex-col items-center rounded-2xl border border-primary/15 bg-gradient-to-b from-card to-secondary/60 p-4 text-center">
-              <div className={`flex h-16 w-16 items-center justify-center rounded-full border-[3px] border-[#d9a45e] bg-gradient-to-br ${["from-amber-200 to-amber-600","from-stone-200 to-stone-500","from-yellow-200 to-yellow-600","from-orange-200 to-orange-600","from-amber-300 to-yellow-700"][index % 5]} shadow-inner`}>
-                <Trophy className="h-8 w-8 text-white drop-shadow" />
-              </div>
-              <p className="mt-3 text-sm font-semibold text-foreground">{achievement.title}</p>
-              <p className="mt-1 text-xs text-muted-foreground">{achievement.description}</p>
-              <p className="mt-2 text-xs text-primary">{new Date(achievement.unlocked_at).toLocaleDateString("pt-BR")}</p>
-            </div>
-          )) : (
-            <div className="col-span-full rounded-xl border border-dashed border-primary/25 bg-secondary/20 px-4 py-7 text-center">
-              <Trophy className="mx-auto h-9 w-9 text-primary/50" />
-              <p className="mt-2 font-medium text-foreground">Sua primeira medalha está esperando por você</p>
-              <p className="mt-1 text-sm text-muted-foreground">Quando uma conquista for desbloqueada, ela aparecerá aqui e também no seu perfil.</p>
-            </div>
-          )}
+      <section className="overflow-hidden rounded-2xl border border-[#f3d8d2] bg-gradient-to-br from-[#fff8f5] via-[#fff0ed] to-[#fde4e5] p-5 shadow-soft sm:p-7">
+        <div className="flex flex-col items-center justify-between gap-4 border-b border-[#efd0cc] pb-5 text-center sm:flex-row sm:text-left">
+          <div className="flex items-center gap-4">
+            <div className="grid h-16 w-16 shrink-0 place-items-center rounded-full border-2 border-[#d9a45e] bg-gradient-to-br from-amber-100 to-amber-400 text-[#8b4b24] shadow-md"><Trophy className="h-9 w-9"/></div>
+            <div><h2 className="font-display text-3xl font-semibold text-[#8f1746] sm:text-4xl">Minhas Conquistas</h2><p className="mt-1 text-sm text-[#713c43]">Uma coleção de medalhas por sua dedicação à leitura. ♡</p></div>
+          </div>
+          <div className="rounded-full border border-[#e8b9b6] bg-white/70 px-5 py-2 text-center text-[#8f1746]"><span className="block font-display text-3xl font-bold">{earnedAchievements.length}</span><span className="text-xs font-semibold">Conquistas</span></div>
         </div>
+        <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-5">
+          {achievementCatalog.map((badge) => {
+            const earned = badge.key ? earnedAchievements.find((item) => item.achievement_key === badge.key) : undefined;
+            const Icon = badge.Icon;
+            return <article key={badge.title} className={`flex min-h-[205px] flex-col items-center rounded-2xl border p-4 text-center transition-transform hover:-translate-y-0.5 ${earned ? "border-[#e7c59c] bg-white/85 shadow-sm" : "border-[#f0d7d3] bg-white/55"}`}>
+              <div className={`relative grid h-24 w-24 shrink-0 place-items-center rounded-full border-[5px] shadow-inner ${earned ? "border-[#c88943] bg-gradient-to-br from-[#ffe9b7] via-[#e9a65b] to-[#a85c2d] text-[#71391f]" : "border-[#cda99f] bg-gradient-to-br from-[#f6e8e5] via-[#d9c4bf] to-[#a78c89] text-[#735957]"}`}>
+                <span className="absolute inset-1 rounded-full border border-current/40"/><Icon className="h-11 w-11 drop-shadow-sm"/>
+              </div>
+              <h3 className="mt-3 font-display text-base font-semibold leading-tight text-[#2f1719]">{badge.title}</h3>
+              <p className="mt-1 text-xs leading-snug text-[#59383a]">{badge.description}</p>
+              <p className={`mt-auto pt-3 text-xs font-medium ${earned ? "text-[#c33f61]" : "text-[#987d78]"}`}>{earned ? new Date(earned.unlocked_at).toLocaleDateString("pt-BR") : "Em progresso"}</p>
+            </article>;
+          })}
+        </div>
+        <div className="mt-7 flex items-center gap-3 text-[#b42c59]"><span className="h-px flex-1 bg-[#e7aab5]"/><Heart className="h-4 w-4 fill-current"/><span className="font-display text-xl font-semibold">Em Progresso</span><Heart className="h-4 w-4 fill-current"/><span className="h-px flex-1 bg-[#e7aab5]"/></div>
       </section>
 
       <section className="rounded-2xl border border-border bg-card p-5 shadow-soft sm:p-6">
